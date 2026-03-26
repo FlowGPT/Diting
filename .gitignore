@@ -1,0 +1,33 @@
+# ── 环境变量 / 凭证 ──
+.env
+.env.*
+!.env.example
+scripts/.env.*
+
+# ── 数据文件 ──
+resources/**/*.json
+resources/**/*.html
+resources/**/*.js
+gold-heart/**/*.json
+gold-heart/ads_output/
+
+# ── 向量数据库 ──
+resources/vector_db/
+resources/vector_db_broken_*/
+
+# ── 备份 ──
+backups/
+
+# ── 日志 ──
+*.log
+
+# ── Python ──
+__pycache__/
+*.pyc
+.venv/
+
+# ── Node ──
+node_modules/
+
+# ── macOS ──
+.DS_Store

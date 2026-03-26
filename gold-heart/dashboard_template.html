@@ -1,0 +1,559 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Aurora Tech Dashboard</title>
+    <style vid="5">
+        :root {
+            
+            --bg-base: #0a0c0b;
+            --aurora-bright: #34d399; 
+            --aurora-deep: #059669;
+            --aurora-glow: rgba(52, 211, 153, 0.4);
+            
+            --text-main: #ffffff;
+            --text-muted: #8ea396; 
+            
+            
+            --glass-bg: rgba(20, 25, 22, 0.4);
+            --glass-bg-hover: rgba(30, 38, 33, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            
+            
+            --radius-panel: 24px;
+            --radius-pill: 999px;
+            
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            overflow-x: hidden;
+            
+            background-image: 
+                radial-gradient(circle at 15% 40%, rgba(52, 211, 153, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 60%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-top-color: var(--glass-highlight);
+            border-left-color: var(--glass-highlight);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        
+        .label-caps {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        
+        .pill {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-top-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-pill);
+            padding: 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .pill.active {
+            background: linear-gradient(to right, rgba(5, 150, 105, 0.2), rgba(0, 0, 0, 0.3));
+            border-color: rgba(52, 211, 153, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 12px rgba(52, 211, 153, 0.1);
+        }
+
+        .pill.active .indicator {
+            background: var(--aurora-bright);
+            box-shadow: 0 0 8px var(--aurora-bright);
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        
+        .bg-radar {
+            background-image: 
+                repeating-radial-gradient(
+                    circle at center,
+                    transparent 0,
+                    transparent 38px,
+                    rgba(255, 255, 255, 0.03) 39px,
+                    rgba(255, 255, 255, 0.03) 40px
+                );
+            background-position: center center;
+        }
+
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, var(--aurora-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        
+
+        .top-nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--aurora-bright), var(--aurora-deep));
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 16px var(--aurora-glow);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .dashboard-container {
+            flex: 1;
+            padding: 0 40px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        
+
+        .kpi-card {
+            grid-column: span 3;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .trend-up {
+            color: var(--aurora-bright);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .main-chart-panel {
+            grid-column: span 8;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-area {
+            flex: 1;
+            position: relative;
+            width: 100%;
+        }
+
+        
+        .status-panel {
+            grid-column: span 4;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .core-orb-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 24px;
+            display: grid;
+            place-items: center;
+        }
+
+        .core-orb {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #a7f3d0, var(--aurora-bright) 40%, var(--aurora-deep) 80%);
+            box-shadow: 
+                0 0 32px rgba(52, 211, 153, 0.6),
+                inset -8px -8px 16px rgba(0,0,0,0.4),
+                inset 4px 4px 8px rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .core-orb::after {
+            content: '';
+            position: absolute;
+            top: 20%; left: 20%;
+            width: 16px; height: 16px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .orb-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            border-radius: 50%;
+            animation: pulse-ring 4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .orb-ring:nth-child(2) {
+            animation-delay: -2s;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.6); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .data-table-panel {
+            grid-column: span 12;
+            padding: 24px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.9rem;
+        }
+
+        tr {
+            transition: background 0.2s ease;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <nav class="top-nav" vid="7">
+        <div class="logo" vid="8">
+            <div class="logo-icon" vid="9">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="10"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" vid="11"></path></svg>
+            </div>
+            Nexus Node
+        </div>
+        <div class="nav-actions" vid="12">
+            <div class="pill" vid="13">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="14"><circle cx="11" cy="11" r="8" vid="15"></circle><path d="m21 21-4.3-4.3" vid="16"></path></svg>
+                Search data...
+            </div>
+            <div class="pill active" vid="17">
+                <span class="indicator" vid="18"></span>
+                System Live
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container" vid="19">
+        
+        <div class="header-section" vid="20">
+            <div vid="21">
+                <div class="label-caps" style="margin-bottom: 8px;" vid="22">Global Telemetry</div>
+                <h1 vid="23">System Overview</h1>
+            </div>
+            <div class="label-caps" vid="24">
+                Last updated: Just now
+            </div>
+        </div>
+
+        <div class="grid-layout" vid="25">
+            
+            
+            <div class="glass-panel kpi-card" vid="26">
+                <div class="kpi-header" vid="27">
+                    <span class="label-caps" vid="28">Total Compute</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" vid="29"><rect x="2" y="2" width="20" height="8" rx="2" ry="2" vid="30"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2" vid="31"></rect><line x1="6" y1="6" x2="6.01" y2="6" vid="32"></line><line x1="6" y1="18" x2="6.01" y2="18" vid="33"></line></svg>
+                </div>
+                <div class="kpi-value" vid="34">84.2 <span style="font-size: 1rem; color: var(--text-muted)" vid="35">TH/s</span></div>
+                <div class="trend-up" vid="36">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="37"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" vid="38"></polyline><polyline points="16 7 22 7 22 13" vid="39"></polyline></svg>
+                    +12.5% vs last hour
+                </div>
+            </div>
+
+            <div class="glass-panel kpi-card" vid="40">
+                <div class="kpi-header" vid="41">
+                    <span class="label-caps" vid="42">Active Connections</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" vid="43"><circle cx="12" cy="12" r="10" vid="44"></circle><line x1="2" y1="12" x2="22" y2="12" vid="45"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" vid="46"></path></svg>
+                </div>
+                <div class="kpi-value" vid="47">14,209</div>
+                <div class="trend-up" vid="48">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="49"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" vid="50"></polyline><polyline points="16 7 22 7 22 13" vid="51"></polyline></svg>
+                    +3.1% vs last hour
+                </div>
+            </div>
+
+            <div class="glass-panel kpi-card" vid="52">
+                <div class="kpi-header" vid="53">
+                    <span class="label-caps" vid="54">Average Latency</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" vid="55"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" vid="56"></polyline></svg>
+                </div>
+                <div class="kpi-value text-gradient" vid="57">18 <span style="font-size: 1rem; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted)" vid="58">ms</span></div>
+                <div class="trend-up" style="color: var(--text-muted)" vid="59">
+                    Stable configuration
+                </div>
+            </div>
+
+            <div class="glass-panel kpi-card" style="background: linear-gradient(145deg, rgba(20, 25, 22, 0.6), rgba(5, 150, 105, 0.1)); border-color: rgba(52, 211, 153, 0.2);" vid="60">
+                <div class="kpi-header" vid="61">
+                    <span class="label-caps" style="color: var(--aurora-bright)" vid="62">Data Ingest</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aurora-bright)" stroke-width="2" vid="63"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" vid="64"></path><polyline points="17 8 12 3 7 8" vid="65"></polyline><line x1="12" y1="3" x2="12" y2="15" vid="66"></line></svg>
+                </div>
+                <div class="kpi-value" style="color: var(--aurora-bright)" vid="67">2.4 <span style="font-size: 1rem;" vid="68">TB/s</span></div>
+                <div class="trend-up" vid="69">
+                    Peak capacity reached
+                </div>
+            </div>
+
+            
+            <div class="glass-panel main-chart-panel" vid="70">
+                <div class="chart-header" vid="71">
+                    <div vid="72">
+                        <div class="label-caps" style="margin-bottom: 4px" vid="73">Network Traffic Flow</div>
+                        <div style="font-size: 1.2rem" vid="74">Throughput Analysis</div>
+                    </div>
+                    <div class="pill" vid="75">
+                        Last 24 Hours
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="76"><polyline points="6 9 12 15 18 9" vid="77"></polyline></svg>
+                    </div>
+                </div>
+                <div class="chart-area" vid="78">
+                    
+                    <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 800 250" style="overflow: visible;" vid="79">
+                        <defs vid="80">
+                            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1" vid="81">
+                                <stop offset="0%" stop-color="rgba(52, 211, 153, 0.2)" vid="82"></stop>
+                                <stop offset="100%" stop-color="rgba(52, 211, 153, 0)" vid="83"></stop>
+                            </linearGradient>
+                            <filter id="glow" vid="84">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur" vid="85"></feGaussianBlur>
+                                <feMerge vid="86">
+                                    <feMergeNode in="coloredBlur" vid="87"></feMergeNode>
+                                    <feMergeNode in="SourceGraphic" vid="88"></feMergeNode>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        
+                        <path d="M0 50 h800 M0 125 h800 M0 200 h800" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4 4" vid="89"></path>
+                        
+                        
+                        <path d="M0 200 L0 150 C 100 150, 150 80, 250 100 C 350 120, 400 50, 500 70 C 600 90, 700 30, 800 60 L800 250 Z" fill="url(#chartGrad)" vid="90"></path>
+                        
+                        
+                        <path d="M0 150 C 100 150, 150 80, 250 100 C 350 120, 400 50, 500 70 C 600 90, 700 30, 800 60" fill="none" stroke="var(--aurora-bright)" stroke-width="3" filter="url(#glow)" vid="91"></path>
+                        
+                        
+                        <circle cx="500" cy="70" r="5" fill="#fff" stroke="var(--aurora-bright)" stroke-width="3" filter="url(#glow)" vid="92"></circle>
+                        <circle cx="700" cy="30" r="5" fill="#fff" stroke="var(--aurora-bright)" stroke-width="3" filter="url(#glow)" vid="93"></circle>
+                    </svg>
+                </div>
+            </div>
+
+            
+            <div class="glass-panel status-panel bg-radar" vid="94">
+                <div class="core-orb-container" vid="95">
+                    <div class="orb-ring" vid="96"></div>
+                    <div class="orb-ring" vid="97"></div>
+                    <div class="core-orb" vid="98"></div>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 8px; font-weight: 500;" vid="99">Core Stabilized</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;" vid="100">All regional nodes are reporting nominal operating parameters.</p>
+                <div class="pill" vid="101">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="102"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" vid="103"></path><polyline points="22 4 12 14.01 9 11.01" vid="104"></polyline></svg>
+                    Run Diagnostics
+                </div>
+            </div>
+
+            
+            <div class="glass-panel data-table-panel" vid="105">
+                <div class="table-header" vid="106">
+                    <div class="label-caps" vid="107">Recent Security Events</div>
+                    <div class="pill" vid="108">View All Log Data</div>
+                </div>
+                <table vid="109">
+                    <thead vid="110">
+                        <tr vid="111">
+                            <th class="label-caps" vid="112">Timestamp</th>
+                            <th class="label-caps" vid="113">Node Origin</th>
+                            <th class="label-caps" vid="114">Event Type</th>
+                            <th class="label-caps" vid="115">Status</th>
+                            <th class="label-caps" vid="116">Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody vid="117">
+                        <tr vid="118">
+                            <td style="color: var(--text-muted)" vid="119">2024-06-12 14:02:11</td>
+                            <td vid="120">EU-West-Cluster-A</td>
+                            <td vid="121">Handshake Protocol</td>
+                            <td vid="122"><span class="status-dot" style="background: var(--aurora-bright); box-shadow: 0 0 8px var(--aurora-bright);" vid="123"></span> Success</td>
+                            <td vid="124">12ms</td>
+                        </tr>
+                        <tr vid="125">
+                            <td style="color: var(--text-muted)" vid="126">2024-06-12 14:01:54</td>
+                            <td vid="127">US-East-Gateway-1</td>
+                            <td vid="128">Data Packet Verification</td>
+                            <td vid="129"><span class="status-dot" style="background: var(--aurora-bright); box-shadow: 0 0 8px var(--aurora-bright);" vid="130"></span> Success</td>
+                            <td vid="131">18ms</td>
+                        </tr>
+                        <tr vid="132">
+                            <td style="color: var(--text-muted)" vid="133">2024-06-12 13:58:22</td>
+                            <td vid="134">AP-South-Relay</td>
+                            <td vid="135">Route Optimization</td>
+                            <td vid="136"><span class="status-dot" style="background: #fbbf24; box-shadow: 0 0 8px #fbbf24;" vid="137"></span> Rerouting</td>
+                            <td vid="138">45ms</td>
+                        </tr>
+                        <tr vid="139">
+                            <td style="color: var(--text-muted)" vid="140">2024-06-12 13:55:01</td>
+                            <td vid="141">EU-Central-Core</td>
+                            <td vid="142">Key Exchange</td>
+                            <td vid="143"><span class="status-dot" style="background: var(--aurora-bright); box-shadow: 0 0 8px var(--aurora-bright);" vid="144"></span> Success</td>
+                            <td vid="145">08ms</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+</body></html>
